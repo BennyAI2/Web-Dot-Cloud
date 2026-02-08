@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOD Cloud Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import 3d-force-graph -->
+    <script src="//unpkg.com/3d-force-graph"></script>
+    <!-- Import dat.gui for debug controls if needed, or just standard controls -->
+</head>
+
+<body>
+    <div id="3d-graph"></div>
+
+    <div id="ui-overlay">
+        <h1>LOD Cloud</h1>
+        <div class="control-group">
+            <input type="text" id="start-url"
+                placeholder="Enter starting URL (e.g., https://en.wikipedia.org/wiki/Linked_data)" />
+            <select id="duration-select">
+                <option value="30">30 Seconds</option>
+                <option value="60">1 Minute</option>
+                <option value="300">5 Minutes</option>
+                <option value="600">10 Minutes</option>
+                <option value="900">15 Minutes</option>
+            </select>
+            <button id="scan-btn">Start Scan</button>
+            <button id="clear-btn" style="background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%);">Clear
+                Data</button>
+        </div>
+        <div class="control-group" style="flex-direction: row; align-items: center; gap: 8px;">
+            <input type="checkbox" id="toggle-links" checked>
+            <label for="toggle-links" style="font-size: 0.9rem; color: #ddd; cursor: pointer;">Show Links</label>
+        </div>
+        <div id="status-msg">Ready to explore.</div>
+        <div id="node-info">Hover over a node</div>
+    </div>
+
+    <!-- Right Side Panel -->
+    <div id="side-panel">
+        <button id="close-panel">×</button>
+        <h2 id="panel-title">Node Details</h2>
+        <div class="panel-section">
+            <h3>URL</h3>
+            <p id="panel-url"><a href="#" target="_blank">...</a></p>
+        </div>
+        <div class="panel-section">
+            <h3>Connections</h3>
+            <ul id="panel-links">
+                <!-- Links will be injected here -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Instructions overlay (can be dismissed) -->
+    <div id="instructions">
+        <p><strong>Controls:</strong></p>
+        <ul>
+            <li>Right-Click + Drag: Rotate</li>
+            <li>Middle-Click + Drag: Pan</li>
+            <li>Scroll: Zoom</li>
+            <li>Left-Click: Focus</li>
+        </ul>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
